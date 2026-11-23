@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farewell & Best Wishes</title>
+  <!-- Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --navy: #1B2A4A;
+      --navy-soft: #2E4068;
+      --gold: #B0853E;
+      --gold-light: #E8DEC8;
+      --text-main: #2C2C2C;
+      --text-muted: #66635E;
+      --shadow: 0 10px 30px rgba(27, 42, 74, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle top gold accent bar */
+    .top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--gold), var(--navy));
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    /* Hero Section */
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background-color: var(--gold);
+      margin: 1.5rem auto;
+      opacity: 0.7;
+    }
+
+    /* Keepsake Photo Frame */
+    .photo-frame {
+      background: var(--card-bg);
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gold-light);
+      margin-bottom: 2.5rem;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Controls / Search */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .message-count {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 260px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    /* Messages Feed */
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .message-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--gold);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .message-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--gold-light);
+      position: absolute;
+      top: 0.8rem;
+      right: 1.25rem;
+      user-select: none;
+    }
+
+    .message-body {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sender-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid #F0ECE3;
+      padding-top: 0.9rem;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: #FAF7F2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sender-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .sender-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gold-light);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 1.75rem 1rem 3rem;
+      }
+      .message-card {
+        padding: 1.35rem 1.25rem;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <div class="container">
+    <!-- HEADER: Palitan ang pangalan dito -->
+    <header>
+      <span class="eyebrow">A Tribute from the Wallem Clark</span>
+      <h1>Thank You &amp; Best Wishes, Maren!</h1>
+      <p class="subtitle">
+        For your leadership, patience, and guidance through every deadline and audit—here are a few words from the team you inspired.
+      </p>
+      <div class="divider"></div>
+    </header>
+
+    <!-- GROUP PHOTO: I-upload ang photo bilang "team-photo.jpg" sa parehong GitHub folder -->
+    <figure class="photo-frame" id="photoFrame">
+      <img 
+        src="team-photo.jpg" 
+        alt="Finance Team Keepsake Photo" 
+        onerror="document.getElementById('photoFrame').style.display='none';"
+      />
+      <figcaption class="photo-caption">Finance Team • 2026 Keepsake</figcaption>
+    </figure>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <div class="message-count" id="messageCount">0 Messages</div>
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="search-box" 
+        placeholder="Search by name or keyword..." 
+        aria-label="Search messages"
+      />
+    </div>
+
+    <!-- MESSAGES CONTAINER -->
+    <main class="messages-list" id="messagesList"></main>
+
+    <footer>
+      Wishing you continued success in your next chapter • <strong>Finance Team</strong>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DITO MO IDADAGDAG ANG MESSAGES NG TEAM HABANG INIIPON MO PA SILA
+    // Gumamit ng backticks (` `) para sa message para safe kahit may line breaks
+    // o apostrophes/quotes sa loob ng mensahe.
+    // =========================================================================
+    const messages = [
+      {
+        name: "Maria Santos",
+        role: "Senior Accountant",
+        message: `Thank you so much for being an incredible mentor and leader! Hindi lang numbers ang natutunan namin sa'yo kundi pati pagiging kalmado kahit month-end closing na. Wishing you all the best on your next journey!`
+      },
+      {
+        name: "Juan Dela Cruz",
+        role: "Accounts Payable Specialist",
+        message: `Maraming salamat po sa laging pag-guide at pag-support sa team. Mamimiss namin ang mga kwentuhan at wisdom mo tuwing lunch break. Good luck and God bless sa bagong chapter!`
+      },
+      {
+        name: "Angela Reyes",
+        role: "Financial Analyst",
+        message: `It has been an absolute privilege working under your leadership. Thank you for always pushing us to grow and trusting our capabilities. Keep shining wherever you go!`
+      }
+    ];
+
+
+    const listEl = document.getElementById("messagesList");
+    const countEl = document.getElementById("messageCount");
+    const searchEl = document.getElementById("searchInput");
+
+    function getInitials(name) {
+      return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0].toUpperCase())
+        .join("");
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderMessages(filterText = "") {
+      const query = filterText.toLowerCase().trim();
+      const filtered = messages.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        (item.role && item.role.toLowerCase().includes(query)) ||
+        item.message.toLowerCase().includes(query)
+      );
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Message" : "Messages"}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No matching messages found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <article class="message-card">
+          <div class="quote-mark">&rdquo;</div>
+          <p class="message-body">${escapeHTML(item.message)}</p>
+          <div class="sender-info">
+            <div class="avatar">${escapeHTML(getInitials(item.name))}</div>
+            <div>
+              <div class="sender-name">${escapeHTML(item.name)}</div>
+              ${item.role ? `<div class="sender-role">${escapeHTML(item.role)}</div>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", (e) => renderMessages(e.target.value));
+    renderMessages();
+  </script>
+</body>
+</html>
